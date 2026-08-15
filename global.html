@@ -193,10 +193,13 @@
 
     /* ===== PRINT STYLES ===== */
     @media print {
-      html, body { height: 100%; overflow: hidden; }
+      html, body { 
+        height: auto !important; 
+        overflow: visible !important; 
+      }
       .screen-only { display: none !important; }
       .print-only { display: block !important; break-inside: avoid; }
-      .printku-container { background: #fff !important; height: 100%; }
+      .printku-container { background: #fff !important; }
       #content { padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       table, tr, tbody, thead, tfoot { break-inside: avoid; }
       input, select { display: none !important; }
@@ -473,14 +476,16 @@ function printInvoice() {
   grandTotalPrint.textContent = 'Rp ' + fmt(total);
 
   const originalTitle = document.title;
-  const cleanName = nameVal.replace(/[,+]/g, '');
-  const cleanPhone = phoneVal.replace(/[,+]/g, '');
-  document.title = `GFN - ${cleanName}${cleanPhone ? ' - ' + cleanPhone : ''}`;
+  // Sanitize title rigorously: remove special characters, forward/backward slashes, emojis, and double spaces
+  const cleanName = nameVal.replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  const cleanPhone = phoneVal.replace(/[^0-9]/g, '').trim();
+  document.title = `GFN - ${cleanName || 'Invoice'}${cleanPhone ? ' - ' + cleanPhone : ''}`;
 
+  // Use a slightly longer delay (350ms) to ensure DOM changes, images, and title render fully on mobile browsers before print dialog blocks execution
   setTimeout(() => {
     window.print();
-    setTimeout(() => { document.title = originalTitle; }, 500);
-  }, 100);
+    setTimeout(() => { document.title = originalTitle; }, 1000);
+  }, 350);
 }
 </script>
 
