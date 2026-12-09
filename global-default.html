@@ -208,7 +208,9 @@
     }
   </style>
 <style>
+.bank-display-mobile { display: none; }
 @media (max-width: 640px) {
+  .bank-display-mobile { display: block; margin-top: 6px; font-size: 11px; line-height: 1.4; white-space: normal; word-break: break-word; color: #334155; }
   .bank-select {
     width: 100%;
     max-width: 100%;
@@ -282,7 +284,7 @@
                   <select id="bankSelect" class="bank-select" onchange="document.getElementById('bankDisplay').textContent=this.options[this.selectedIndex].text">
                     <option>BCA. 4456661688 - A/n. PT. GLOBAL FLORIST NETWORK</option>
                   </select>
-                  <div id="bankDisplay" style="margin-top:6px;font-size:12px;line-height:1.4;white-space:normal;word-break:break-word;color:#334155;">PT KIRIM BUNGA NUSANTARA (BCA) 4459069990</div>
+                  <div id="bankDisplay" class="bank-display-mobile"></div><script>document.addEventListener("DOMContentLoaded",function(){var s=document.getElementById("bankSelect"),d=document.getElementById("bankDisplay");if(s&&d){d.textContent=s.options[s.selectedIndex].text;}});</script>
                 </p>
               </td>
             </tr>
