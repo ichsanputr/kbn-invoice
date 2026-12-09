@@ -279,10 +279,11 @@
                 <h3 class="pay-info-title">Informasi Pembayaran</h3>
                 <br/>
                 <p>
-                  <select id="bankSelect" class="bank-select">
+                  <select id="bankSelect" class="bank-select" onchange="document.getElementById('bankDisplay').textContent=this.options[this.selectedIndex].text">
                     <option>PT KIRIM BUNGA NUSANTARA (BCA) 4459069990</option>
                     <option>WIRA SANJAYA (BCA) 4452579123</option>
                   </select>
+                  <div id="bankDisplay" style="margin-top:6px;font-size:12px;line-height:1.4;white-space:normal;word-break:break-word;color:#334155;">PT KIRIM BUNGA NUSANTARA (BCA) 4459069990</div>
                 </p>
               </td>
             </tr>
